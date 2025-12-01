@@ -1,0 +1,33 @@
+﻿@model Movie
+@{
+    string title = ViewBag.Action + " Movie";
+    ViewData["Title"] = title;
+}
+
+<h2>@title</h2>
+
+<div style="background-color: white; padding: 20px; border-radius: 5px;">
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label">Name:</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter movie name">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Year" class="form-label">Year:</label>
+            <input asp-for="Year" class="form-control" type="number" placeholder="Enter year">
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Rating" class="form-label">Rating (1-5):</label>
+            <input asp-for="Rating" class="form-control" type="number" min="1" max="5" placeholder="Enter rating">
+        </div>
+
+        <input type="hidden" asp-for="MovieId" />
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
